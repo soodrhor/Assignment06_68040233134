@@ -1,0 +1,422 @@
+:root {
+    --udru-green-dark: #0b4a2b;
+    --udru-green: #11663b;
+    --udru-green-hover: #0e5431;
+    --udru-green-soft: #eaf5ee;
+    --udru-gold: #eab308;
+    --udru-gold-dark: #ca8a04;
+    --udru-blue: #1e3a8a;
+    --text-main: #1f2937;
+    --text-muted: #52606d;
+    --border-color: #cbd5e1;
+    --error-text: #b91c1c;
+    --error-bg: #fef2f2;
+    --error-border: #fca5a5;
+    --surface: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Tahoma, "Noto Sans Thai", Arial, sans-serif;
+    color: var(--text-main);
+    line-height: 1.55;
+    background:
+        radial-gradient(circle at 12% 18%, rgba(17, 102, 59, 0.14), transparent 42%),
+        radial-gradient(circle at 88% 85%, rgba(234, 179, 8, 0.16), transparent 40%),
+        #f1f5f3;
+}
+
+.page-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 16px;
+}
+
+.portal-card {
+    width: 100%;
+    max-width: 1000px;
+    background: var(--surface);
+    border-radius: 18px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 0.92fr 1.28fr;
+    border: 1px solid #d7e2dc;
+    box-shadow: 0 18px 45px rgba(11, 74, 43, 0.14);
+}
+
+/* ฝั่งซ้าย: แถบเอกลักษณ์โทนเขียว-เหลืองทอง */
+.portal-brand {
+    position: relative;
+    background: linear-gradient(155deg, var(--udru-green-dark) 0%, var(--udru-green) 65%, #167a47 100%);
+    color: #ffffff;
+    padding: 36px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-top: 5px solid var(--udru-gold);
+}
+
+.portal-brand::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    bottom: -60px;
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(234, 179, 8, 0.24), transparent 68%);
+    pointer-events: none;
+}
+
+.brand-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+    z-index: 1;
+}
+
+.brand-monogram {
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #facc15, var(--udru-gold-dark));
+    color: var(--udru-green-dark);
+    font-weight: 800;
+    font-size: 1.35rem;
+    letter-spacing: 0.03em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+
+.brand-tag {
+    margin: 0 0 2px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #fde68a;
+    letter-spacing: 0.02em;
+}
+
+.brand-title {
+    margin: 0;
+    font-size: 1.28rem;
+    line-height: 1.32;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.brand-desc {
+    margin: 0;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.88);
+    position: relative;
+    z-index: 1;
+}
+
+.rate-section {
+    position: relative;
+    z-index: 1;
+}
+
+.rate-heading {
+    margin: 0 0 10px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #fef08a;
+}
+
+.rate-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.rate-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 13px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.11);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(4px);
+    font-size: 0.88rem;
+}
+
+.rate-name {
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.rate-price {
+    color: #fef08a;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.brand-footer {
+    margin: auto 0 0;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.78);
+    position: relative;
+    z-index: 1;
+}
+
+/* ฝั่งขวา: พื้นที่ฟอร์มและผลลัพธ์ */
+.portal-form-area {
+    padding: 36px 38px;
+    background: var(--surface);
+    border-top: 5px solid var(--udru-green);
+}
+
+.form-header {
+    margin-bottom: 20px;
+}
+
+.form-header h2 {
+    margin: 0 0 4px;
+    font-size: 1.45rem;
+    color: var(--udru-green-dark);
+}
+
+.subtitle {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.alert-error {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: var(--error-bg);
+    border: 1px solid var(--error-border);
+    border-left: 4px solid var(--error-text);
+    border-radius: 10px;
+    padding: 11px 14px;
+    margin-bottom: 18px;
+    font-size: 0.89rem;
+    color: #7f1d1d;
+}
+
+.field-group {
+    margin-bottom: 15px;
+}
+
+.field-row {
+    display: grid;
+    grid-template-columns: 1.45fr 0.85fr;
+    gap: 14px;
+}
+
+label {
+    display: block;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 6px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 11px 13px;
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    background: #f8fafc;
+    border: 1.5px solid var(--border-color);
+    border-radius: 10px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: var(--udru-green);
+    box-shadow: 0 0 0 3px rgba(17, 102, 59, 0.16);
+}
+
+input.is-invalid,
+select.is-invalid {
+    border-color: var(--error-text);
+    background: #fff8f8;
+}
+
+input.is-invalid:focus,
+select.is-invalid:focus {
+    box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.14);
+}
+
+.error {
+    color: var(--error-text);
+    margin: 5px 0 0;
+    font-size: 0.84rem;
+    font-weight: 500;
+}
+
+.hint {
+    color: var(--text-muted);
+    margin: 5px 0 0;
+    font-size: 0.8rem;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.btn-submit,
+.btn-reset {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    font: inherit;
+    font-size: 0.96rem;
+    font-weight: 700;
+    border-radius: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+}
+
+.btn-submit {
+    flex: 1;
+    background: linear-gradient(135deg, var(--udru-green) 0%, var(--udru-green-dark) 100%);
+    color: #ffffff;
+    border: 0;
+    box-shadow: 0 6px 14px rgba(11, 74, 43, 0.22);
+}
+
+.btn-submit:hover {
+    background: linear-gradient(135deg, var(--udru-green-hover) 0%, #083820 100%);
+}
+
+.btn-submit:active {
+    transform: translateY(1px);
+}
+
+.btn-reset {
+    background: #ffffff;
+    color: var(--udru-green-dark);
+    border: 1.5px solid #cbd5e1;
+}
+
+.btn-reset:hover {
+    background: var(--udru-green-soft);
+    border-color: var(--udru-green);
+}
+
+/* กล่องสรุปผลการลงทะเบียน */
+.notice {
+    margin-top: 22px;
+    background: var(--udru-green-soft);
+    border: 1px solid #b8dec6;
+    border-left: 5px solid var(--udru-green);
+    border-radius: 12px;
+    padding: 16px 18px;
+}
+
+.notice h2 {
+    margin: 0 0 12px;
+    font-size: 1.04rem;
+    color: var(--udru-green-dark);
+}
+
+.summary-grid {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px 16px;
+}
+
+.summary-grid dt {
+    font-size: 0.79rem;
+    font-weight: 600;
+    color: #2f5e44;
+}
+
+.summary-grid dd {
+    margin: 2px 0 0;
+    font-size: 0.94rem;
+    font-weight: 400;
+    color: var(--text-main);
+    word-break: break-word;
+}
+
+.summary-total {
+    grid-column: 1 / -1;
+    padding-top: 10px;
+    margin-top: 2px;
+    border-top: 1px dashed #82b996;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.summary-total dt {
+    font-size: 0.92rem;
+    color: var(--udru-green-dark);
+}
+
+.summary-total dd {
+    font-size: 1.28rem;
+    font-weight: 700;
+    color: var(--udru-green-dark);
+}
+
+.note-muted {
+    margin: 10px 0 0;
+    font-size: 0.79rem;
+    color: #416a53;
+}
+
+@media (max-width: 820px) {
+    .portal-card {
+        grid-template-columns: 1fr;
+    }
+
+    .portal-brand {
+        padding: 26px 22px;
+    }
+
+    .portal-form-area {
+        padding: 26px 22px;
+        border-top: 0;
+    }
+}
+
+@media (max-width: 520px) {
+    .field-row,
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-total {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+}

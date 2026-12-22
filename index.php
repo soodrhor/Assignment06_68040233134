@@ -129,6 +129,9 @@ if ($isPost) {
     <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+    <div class="gemini-badge">Gemini</div>
+    <div class="page-wrapper">
+
     <div class="page-wrapper">
         <main class="portal-card">
             <aside class="portal-brand" aria-label="ข้อมูลระบบและอัตราค่าลงทะเบียน">

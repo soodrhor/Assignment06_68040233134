@@ -168,6 +168,15 @@ if ($isPost) {
                     <p class="subtitle">กรุณากรอกข้อมูลให้ครบถ้วนแล้วกดปุ่ม “ลงทะเบียน”</p>
                 </header>
 
+                <div class="test-toolbar" aria-label="กรอกข้อมูลทดสอบอัตโนมัติ">
+                    <span class="test-label">กรอกข้อมูลทดสอบ:</span>
+                    <div class="test-buttons">
+                        <button type="button" class="btn-test btn-test-valid" data-case="valid">กรณีที่ 1: ถูกต้อง</button>
+                        <button type="button" class="btn-test btn-test-invalid" data-case="invalid">กรณีที่ 2: ผิดหลายฟิลด์</button>
+                        <button type="button" class="btn-test btn-test-escape" data-case="escape">กรณีที่ 3: Escaping</button>
+                    </div>
+                </div>
+
                 <?php if ($isPost && !$isValid) { ?>
                     <div class="alert-error" role="alert">
                         <strong>กรุณาแก้ไขข้อมูลที่ไม่ถูกต้อง</strong>
@@ -318,5 +327,52 @@ if ($isPost) {
             </section>
         </main>
     </div>
+
+    <script>
+        (() => {
+            const testCases = {
+                valid: {
+                    applicant_code: 'TR001',
+                    full_name: 'สมชาย ใจดี',
+                    email: 'somchai@example.com',
+                    course: 'Web Development',
+                    days: '2',
+                },
+                invalid: {
+                    applicant_code: 'AB001',
+                    full_name: 'สมชาย ใจดี',
+                    email: 'somchai@',
+                    course: 'Web Development',
+                    days: '4',
+                },
+                escape: {
+                    applicant_code: 'TR001',
+                    full_name: '<b>Somchai</b>',
+                    email: 'somchai@example.com',
+                    course: 'Web Development',
+                    days: '2',
+                },
+            };
+
+            document.querySelectorAll('.btn-test[data-case]').forEach((button) => {
+                button.addEventListener('click', () => {
+                    const data = testCases[button.dataset.case];
+                    if (!data) return;
+
+                    Object.entries(data).forEach(([fieldId, value]) => {
+                        const el = document.getElementById(fieldId);
+                        if (el) {
+                            el.value = value;
+                        }
+                    });
+
+                    const submitBtn = document.querySelector('.btn-submit');
+                    if (submitBtn) {
+                        submitBtn.focus();
+                    }
+                });
+            });
+        })();
+    </script>
 </body>
 </html>
